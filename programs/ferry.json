@@ -1,0 +1,35 @@
+{
+  "title": "Ferry",
+  "description": "Messages and shared folders between your own devices, peer to peer",
+  "version": "0.2.0",
+  "libraries": [
+    "fontconfig",
+    "freetype",
+    "libglvnd",
+    "libx11",
+    "libxcb",
+    "libxkbcommon",
+    "vulkan-loader",
+    "wayland"
+  ],
+  "licenses": [
+    {
+      "name": "PolyForm Internal Use 1.0.0",
+      "url": "https://polyformproject.org/licenses/internal-use/1.0.0"
+    },
+    {
+      "name": "PolyForm Strict 1.0.0",
+      "url": "https://polyformproject.org/licenses/strict/1.0.0"
+    }
+  ],
+  "files": {
+    "aarch64-darwin": {
+      "url": "https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.0/Ferry-0.2.0.tar.gz",
+      "sha256": "2508157337433a0694043944393361b9ead7f8254e5bf7d3af7bdb7c6056109f"
+    },
+    "x86_64-linux": {
+      "url": "https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.0/ferry-0.2.0-x86_64-linux.tar.gz",
+      "sha256": "f9f94bbc64e3b0cb46bca4a66dc144edd1b0a8fee33f43e0ff48548c968ac42a"
+    }
+  }
+}

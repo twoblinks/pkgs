@@ -1,0 +1,94 @@
+# Written by twoblinks' release job: changes here are lost. That job pushes
+# a new version to the branch `next`, and to `main` once these jobs passed.
+# They have no secrets. .github/checks/<program>.json names them.
+name: Check
+
+on:
+  push:
+    branches: [next]
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    name: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      nix: ${{ steps.list.outputs.nix }}
+      install: ${{ steps.list.outputs.install }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          shopt -s nullglob
+          for kind in nix install; do
+            list=$(jq -cn --arg kind "$kind" '[inputs[$kind][]]' .github/checks/*.json < /dev/null)
+            echo "$kind=$list" >> "$GITHUB_OUTPUT"
+          done
+
+  flake:
+    name: flake
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - run: nix flake check --all-systems --no-update-lock-file
+
+  nix:
+    name: ${{ matrix.check.name }}
+    needs: list
+    if: needs.list.outputs.nix != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJSON(needs.list.outputs.nix) }}
+    runs-on: ${{ matrix.check.runner }}
+    timeout-minutes: 30
+    env:
+      PROGRAM: ${{ matrix.check.program }}
+      VERSION: ${{ matrix.check.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - run: |
+          have=$(nix run --no-update-lock-file ".#$PROGRAM" -- --version)
+          echo "$have"
+          grep -Fw -e "$VERSION" <<< "$have"
+
+  install:
+    name: ${{ matrix.check.name }}
+    needs: list
+    if: needs.list.outputs.install != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJSON(needs.list.outputs.install) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Empty: this Ubuntu 24.04 itself.
+      IMAGE: ${{ matrix.check.image }}
+      PROGRAM: ${{ matrix.check.program }}
+      VERSION: ${{ matrix.check.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The images lack tools that every installed system has.
+      - run: |
+          case $IMAGE in
+            "") exec sh .github/checks/install-test.sh ;;
+            debian:*) prepare="apt-get update -q && apt-get install -qy curl" ;;
+            fedora:*) prepare="dnf install -qy curl findutils gzip tar util-linux" ;;
+          esac
+          docker run --rm --env PROGRAM --env VERSION --volume "$PWD/.github/checks:/checks:ro" \
+            "$IMAGE" sh -ec "$prepare && sh /checks/install-test.sh"
