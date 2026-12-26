@@ -1,6 +1,6 @@
 {
   "title": "Ferry",
-  "description": "Messages and shared folders between your own devices, peer to peer",
+  "description": "Shared folders between your own devices, peer to peer",
   "version": "0.2.2",
   "libraries": [
     "fontconfig",
