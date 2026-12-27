@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Ferry 0.2.2 on Linux, or updates it to this version:
+# Installs Ferry 0.2.3 on Linux, or updates it to this version:
 # the program in ~/.local/opt/ferry, a link to it in ~/.local/bin, its menu
 # entry and icons in ~/.local/share (or $XDG_DATA_HOME).
 # It needs no root. Remove it again with: sh ~/.local/opt/ferry/uninstall.sh
@@ -10,11 +10,11 @@ set -eu
 
 program=ferry
 title=Ferry
-version=0.2.2
-url=https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.2/ferry-0.2.2-x86_64-linux.tar.gz
-sha256=f71b0ef01dc56af3ebd661be6800ffcb6c498e6d1e55bc5d533b0d63b83ea82d
-size='42 MB'
-archive=ferry-0.2.2-x86_64-linux
+version=0.2.3
+url=https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.3/ferry-0.2.3-x86_64-linux.tar.gz
+sha256=74c0cd363a7564d202367e0eed944c66ff0010a8ff9a79be56785e4445d2f757
+size='44 MB'
+archive=ferry-0.2.3-x86_64-linux
 min_glibc=2.39
 page=https://dl.two-blinks.net/ferry/
 nix='nix profile add github:twoblinks/pkgs#ferry'

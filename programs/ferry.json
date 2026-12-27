@@ -1,7 +1,7 @@
 {
   "title": "Ferry",
   "description": "Shared folders between your own devices, peer to peer",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "libraries": [
     "fontconfig",
     "freetype",
@@ -24,12 +24,12 @@
   ],
   "files": {
     "aarch64-darwin": {
-      "url": "https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.2/Ferry-0.2.2.tar.gz",
-      "sha256": "6e304fd80ab870b39db910b5f852e7467ec9bcc80af789aa2dfd553266ae7092"
+      "url": "https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.3/Ferry-0.2.3.tar.gz",
+      "sha256": "638aec4f2b6d7b393cc20a4b2f9ecc6ad88f62f79cffb3ae299df6b7bdcc5dfe"
     },
     "x86_64-linux": {
-      "url": "https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.2/ferry-0.2.2-x86_64-linux.tar.gz",
-      "sha256": "f71b0ef01dc56af3ebd661be6800ffcb6c498e6d1e55bc5d533b0d63b83ea82d"
+      "url": "https://github.com/twoblinks/pkgs/releases/download/ferry-0.2.3/ferry-0.2.3-x86_64-linux.tar.gz",
+      "sha256": "74c0cd363a7564d202367e0eed944c66ff0010a8ff9a79be56785e4445d2f757"
     }
   }
 }
