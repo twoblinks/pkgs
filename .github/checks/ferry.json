@@ -3,13 +3,13 @@
     {
       "name": "ferry: nix run on macOS",
       "program": "ferry",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "runner": "macos-15"
     },
     {
       "name": "ferry: nix run on Linux",
       "program": "ferry",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "runner": "ubuntu-24.04"
     }
   ],
@@ -17,19 +17,19 @@
     {
       "name": "ferry: install.sh on Ubuntu 24.04",
       "program": "ferry",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "image": ""
     },
     {
       "name": "ferry: install.sh on Debian 13",
       "program": "ferry",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "image": "debian:13"
     },
     {
       "name": "ferry: install.sh on Fedora",
       "program": "ferry",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "image": "fedora:latest"
     }
   ]
